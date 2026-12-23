@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="30" viewBox="0 0 900 30" role="img" aria-label="LANGUAGES: C · C++ · PYTHON · C# · KOTLIN · JS · BASH">
+  <title>LANGUAGES: C · C++ · PYTHON · C# · KOTLIN · JS · BASH</title>
+  <rect x=".5" y=".5" width="899" height="29" rx="5" fill="#0D1116" stroke="#242B34"/>
+  <rect x="0" y="5" width="2.5" height="20" rx="1" fill="#FF3B2F"/>
+  <text x="16" y="19" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="10.5" font-weight="700" letter-spacing="2" fill="#F2F5F7">LANGUAGES</text>
+  <text x="884" y="19" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="9" letter-spacing="1.3" fill="#5F6A76">C · C++ · PYTHON · C# · KOTLIN · JS · BASH</text>
+</svg>

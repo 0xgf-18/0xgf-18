@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">Fahad (0xgf-18) — Reverse Engineer</title>
+  <desc id="desc">Dark terminal-style banner with red accents, pixel-art open padlock, blinking cursor and scanline animation.</desc>
+  <defs>
+    <clipPath id="frame"><rect x="2" y="2" width="1276" height="356" rx="16"/></clipPath>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity=".16"/>
+    </pattern>
+    <radialGradient id="glowRed" cx="80%" cy="48%" r="42%">
+      <stop offset="0" stop-color="#FF3B2F" stop-opacity=".16"/>
+      <stop offset=".55" stop-color="#FF3B2F" stop-opacity=".045"/>
+      <stop offset="1" stop-color="#FF3B2F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="45%" cy="45%" r="78%">
+      <stop offset=".55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".5"/>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF3B2F" stop-opacity=".9"/>
+      <stop offset=".55" stop-color="#FF3B2F" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#FF3B2F" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="redGlow" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 .2 0 0 0  0 0 .18 0 0  0 0 0 .55 0" result="red"/>
+      <feMerge><feMergeNode in="red"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <clipPath id="typeClip"><rect x="68" y="285" width="0" height="30">
+      <animate attributeName="width" begin=".9s" dur="2.4s" fill="freeze" calcMode="spline" keySplines=".25 .1 .25 1" values="0;318"/>
+    </rect></clipPath>
+    <style>
+      .mono { font-family: 'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace; }
+      .eyebrow { font-size: 13px; letter-spacing: 2.6px; fill: #9AA5B1; font-weight: 600; }
+      .name { font-size: 98px; letter-spacing: 5px; fill: #F2F5F7; font-weight: 800; }
+      .role { font-size: 28px; letter-spacing: 8.4px; fill: #FF3B2F; font-weight: 700; }
+      .meta { font-size: 12.5px; letter-spacing: 2.3px; fill: #8B95A1; font-weight: 500; }
+      .tag { font-size: 11px; letter-spacing: 2px; fill: #6F7B88; font-weight: 600; }
+      .prompt { font-size: 15px; letter-spacing: .4px; fill: #D6DDE4; font-weight: 500; }
+      .blink { animation: blink 1.05s steps(1) infinite; }
+      .pulse { animation: pulse 2.4s ease-in-out infinite; }
+      .drift1 { animation: drift 7s ease-in-out infinite alternate; }
+      .drift2 { animation: drift 9s ease-in-out -3s infinite alternate-reverse; }
+      .scanbar { animation: scanmove 5.5s linear infinite; }
+      .bracket-l { animation: glitchL 6s steps(1) infinite; }
+      .bracket-r { animation: glitchR 6s steps(1) -1.2s infinite; }
+      @keyframes blink { 0%, 54% { opacity: 1 } 55%, 100% { opacity: 0 } }
+      @keyframes pulse { 0%, 100% { opacity: .45 } 50% { opacity: 1 } }
+      @keyframes drift { from { transform: translateY(-5px) } to { transform: translateY(6px) } }
+      @keyframes scanmove { from { transform: translateY(-40px) } to { transform: translateY(320px) } }
+      @keyframes glitchL { 0%, 92%, 100% { transform: translate(0,0); opacity: 1 } 93% { transform: translate(-4px,2px); opacity: .55 } 95% { transform: translate(2px,-2px) } 97% { transform: translate(-1px,1px); opacity: .8 } }
+      @keyframes glitchR { 0%, 90%, 100% { transform: translate(0,0); opacity: 1 } 91% { transform: translate(4px,-2px); opacity: .5 } 94% { transform: translate(-2px,2px) } 96% { transform: translate(2px,0); opacity: .75 } }
+      @media (prefers-reduced-motion: reduce) { .blink,.pulse,.drift1,.drift2,.scanbar,.bracket-l,.bracket-r { animation: none } }
+    </style>
+  </defs>
+
+  <!-- base -->
+  <rect x="2" y="2" width="1276" height="356" rx="16" fill="#0B0D10"/>
+  <g clip-path="url(#frame)">
+    <rect x="2" y="2" width="1276" height="356" fill="url(#grid)"/>
+    <rect x="2" y="2" width="1276" height="356" fill="url(#glowRed)"/>
+    <rect x="2" y="2" width="1276" height="356" fill="url(#vignette)"/>
+    <rect x="2" y="2" width="1276" height="356" fill="url(#scan)" opacity=".35"/>
+
+    <!-- top terminal chrome -->
+    <rect x="2" y="2" width="1276" height="38" fill="#0D1014" opacity=".92"/>
+    <line x1="2" y1="40" x2="1278" y2="40" stroke="#20262E" stroke-width="1"/>
+    <circle cx="28" cy="21" r="4.5" fill="#FF3B2F"/>
+    <circle cx="44" cy="21" r="4.5" fill="#3A2421"/>
+    <circle cx="60" cy="21" r="4.5" fill="#3A2421"/>
+    <text x="82" y="25" class="mono tag" fill="#8B95A1">0xgf-18 :: profile.sys</text>
+    <text x="1216" y="25" text-anchor="end" class="mono tag" fill="#6F7B88">REV // 2.0</text>
+    <circle cx="1250" cy="21" r="3.5" fill="#FF3B2F" class="pulse"/>
+
+    <!-- decorative corner brackets -->
+    <g class="mono" fill="#FF3B2F" font-weight="700">
+      <text x="46" y="78" font-size="22" class="bracket-l">&lt;</text>
+      <text x="1240" y="330" font-size="22" text-anchor="end" class="bracket-r">/&gt;</text>
+    </g>
+    <path d="M34 66h-12v12M1246 320v12h-12" fill="none" stroke="#FF3B2F" stroke-opacity=".55" stroke-width="1.5"/>
+
+    <!-- left: identity -->
+    <g transform="translate(68,86)">
+      <rect x="0" y="-21" width="224" height="30" rx="5" fill="#161B22" stroke="#2A323C"/>
+      <text x="13" y="-1" class="mono" font-size="12.5" fill="#FF3B2F" font-weight="700">$</text>
+      <text x="28" y="-1" class="mono" font-size="12.5" fill="#B8C2CC" letter-spacing=".6">whoami --verbose</text>
+    </g>
+
+    <g transform="translate(80,104)">
+      <text x="5" y="73" class="mono name" fill="#5B1813" opacity=".55" filter="url(#redGlow)">FAHAD</text>
+      <text x="0" y="68" class="mono name">FAHAD<tspan fill="#FF3B2F" class="blink">_</tspan></text>
+    </g>
+
+    <text x="72" y="217" class="mono role" filter="url(#redGlow)">REVERSE ENGINEER</text>
+    <line x1="72" y1="235" x2="700" y2="235" stroke="url(#rule)" stroke-width="1"/>
+
+    <text x="72" y="258" class="mono meta">ANDROID UNPACKING <tspan fill="#FF3B2F">/</tspan> NATIVE BINARIES <tspan fill="#FF3B2F">/</tspan> .NET ASSEMBLIES</text>
+
+    <g clip-path="url(#typeClip)">
+      <text x="70" y="300" class="mono prompt"><tspan fill="#FF3B2F" font-weight="700">$</tspan> unpack. analyze. rebuild. repeat.</text>
+    </g>
+    <rect x="70" y="286" width="9" height="17" fill="#FF3B2F">
+      <animate attributeName="x" begin=".9s" dur="2.4s" fill="freeze" calcMode="spline" keySplines=".25 .1 .25 1" values="70;398"/>
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.48;.5;.98;1" dur="1.05s" repeatCount="indefinite"/>
+    </rect>
+
+    <text x="72" y="334" class="mono tag">STATUS: SHIPPING <tspan fill="#FF3B2F">·</tspan> 7 PUBLIC REPOS <tspan fill="#FF3B2F">·</tspan> WINDOWS / LINUX / ANDROID</text>
+
+    <!-- right: holographic padlock / unpacked -->
+    <g transform="translate(886,64)">
+      <circle cx="176" cy="118" r="144" fill="none" stroke="#FF3B2F" stroke-opacity=".16" stroke-width="1" stroke-dasharray="3 9"/>
+      <circle cx="176" cy="118" r="111" fill="none" stroke="#FF3B2F" stroke-opacity=".24" stroke-width="1"/>
+      <circle cx="176" cy="118" r="137" fill="none" stroke="#FF3B2F" stroke-opacity=".5" stroke-width="2" stroke-dasharray="58 646" stroke-linecap="round" class="pulse"/>
+      <path d="M176 2v24M176 210v24M60 118H36M292 118h24" stroke="#FF3B2F" stroke-opacity=".6" stroke-width="2"/>
+      <path d="M85 27l16 17M267 27l-16 17M85 209l16 -17M267 209l-16 -17" stroke="#FF3B2F" stroke-opacity=".35" stroke-width="1.5"/>
+      <circle cx="176" cy="118" r="78" fill="#FF3B2F" opacity=".08" filter="url(#softGlow)"/>
+
+      <!-- pixel-art open padlock, 20x20 grid at 8px -->
+      <g transform="translate(96,38) scale(8)" shape-rendering="crispEdges">
+        <!-- shackle (white, lifted) -->
+        <rect x="5" y="3" width="9" height="1" fill="#F2F5F7"/>
+        <rect x="4" y="4" width="1" height="2" fill="#F2F5F7"/>
+        <rect x="14" y="4" width="1" height="2" fill="#F2F5F7"/>
+        <rect x="3" y="6" width="1" height="7" fill="#F2F5F7"/>
+        <rect x="15" y="6" width="1" height="3" fill="#F2F5F7"/>
+        <rect x="16" y="9" width="1" height="1" fill="#F2F5F7"/>
+        <rect x="17" y="10" width="1" height="1" fill="#F2F5F7"/>
+        <!-- body -->
+        <rect x="3" y="11" width="14" height="1" fill="#FF3B2F"/>
+        <rect x="2" y="12" width="1" height="6" fill="#FF3B2F"/>
+        <rect x="17" y="12" width="1" height="6" fill="#FF3B2F"/>
+        <rect x="3" y="18" width="14" height="1" fill="#FF3B2F"/>
+        <rect x="4" y="12" width="12" height="6" fill="#5B1813"/>
+        <rect x="4" y="13" width="6" height="1" fill="#7A221B"/>
+        <!-- keyhole -->
+        <rect x="9" y="13" width="2" height="2" fill="#F2F5F7"/>
+        <rect x="9" y="15" width="2" height="2" fill="#F2F5F7"/>
+        <!-- pixel sparks -->
+        <rect x="4" y="2" width="1" height="1" fill="#FF3B2F"/>
+        <rect x="18" y="5" width="1" height="1" fill="#FF3B2F"/>
+        <rect x="1" y="15" width="1" height="1" fill="#FF3B2F"/>
+        <rect x="19" y="17" width="1" height="1" fill="#3A2421"/>
+        <rect x="7" y="20" width="1" height="1" fill="#3A2421"/>
+      </g>
+
+      <!-- floating pixels -->
+      <g fill="#FF3B2F">
+        <rect x="48" y="68" width="6" height="6" opacity=".7" class="drift1"/>
+        <rect x="262" y="52" width="4" height="4" opacity=".55" class="drift2"/>
+        <rect x="288" y="168" width="7" height="7" opacity=".45" class="drift1"/>
+        <rect x="38" y="176" width="4" height="4" opacity=".6" class="drift2"/>
+        <rect x="236" y="230" width="5" height="5" opacity=".35" class="drift1"/>
+      </g>
+      <g fill="#FFFFFF" opacity=".28">
+        <rect x="72" y="44" width="2" height="2" class="drift2"/>
+        <rect x="280" y="106" width="2" height="2" class="drift1"/>
+        <rect x="58" y="210" width="2" height="2" class="drift1"/>
+        <rect x="246" y="198" width="2" height="2" class="drift2"/>
+      </g>
+
+      <!-- HUD labels -->
+      <text x="176" y="266" text-anchor="middle" class="mono tag" fill="#7F8A96" letter-spacing="2.4">UNPACK // ANALYZE // REBUILD</text>
+      <rect x="140" y="274" width="72" height="3" rx="1.5" fill="#1C222A"/>
+      <rect x="140" y="274" width="46" height="3" rx="1.5" fill="#FF3B2F" class="pulse"/>
+    </g>
+
+    <!-- moving scanline -->
+    <rect x="2" y="0" width="1276" height="70" fill="#FF3B2F" opacity=".028" class="scanbar"/>
+
+    <!-- edge ticks -->
+    <g fill="#FF3B2F" opacity=".6">
+      <rect x="760" y="58" width="14" height="2"/>
+      <rect x="760" y="64" width="6" height="2"/>
+      <rect x="1208" y="290" width="2" height="14"/>
+      <rect x="1214" y="290" width="2" height="6"/>
+    </g>
+  </g>
+  <rect x="2" y="2" width="1276" height="356" rx="16" fill="none" stroke="#262E37" stroke-width="1.5"/>
+</svg>

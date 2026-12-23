@@ -1,0 +1,78 @@
+name: Refresh profile assets
+
+on:
+  # Daily refresh at 02:17 UTC (07:17 PKT). Change the hour to your preference.
+  schedule:
+    - cron: "17 2 * * *"
+  # Manual run from the Actions tab (required the first time to create the output branch).
+  workflow_dispatch:
+  # Re-render whenever the profile sources change.
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/**"
+      - "scripts/**"
+      - ".github/workflows/snake.yml"
+      - "README.md"
+
+# Never let two scheduled runs race on the same branches.
+concurrency:
+  group: profile-assets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  snake:
+    name: Generate contribution snake
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Generate red-on-dark snake SVGs
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?color_snake=%23ff3b2f&color_dots=%2312161b,%233d1a17,%237a221b,%23aa2a20,%23ff3b2f&color_background=%230b0d10
+
+      - name: Publish snake to the output branch
+        uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4
+        with:
+          target_branch: output
+          build_dir: dist
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  calendar:
+    name: Refresh contribution calendar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
+      - name: Render assets/calendar.svg from public contribution data
+        run: python scripts/render_calendar.py --user "${{ github.repository_owner }}" --out assets/calendar.svg
+
+      - name: Commit calendar when it changed
+        run: |
+          if git diff --quiet -- assets/calendar.svg; then
+            echo "Contribution calendar is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/calendar.svg
+          git commit -m "chore(profile): refresh contribution calendar"
+          git push origin HEAD:main

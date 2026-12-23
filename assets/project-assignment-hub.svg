@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="126" viewBox="0 0 900 126" role="img" aria-label="assignment-hub — SUPABASE WEB APP">
+  <title>assignment-hub — SUPABASE WEB APP</title>
+  <defs>
+    <clipPath id="pclip-03"><rect x=".5" y=".5" width="899" height="125" rx="9"/></clipPath>
+    <radialGradient id="pglow-03" cx="100%" cy="0%" r="55%">
+      <stop offset="0" stop-color="#FF3B2F" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#FF3B2F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#pclip-03)">
+    <rect width="900" height="126" fill="#0F1318"/>
+    <rect width="900" height="126" fill="url(#pglow-03)"/>
+    <path d="M0 0h900M0 0v126" stroke="#FFFFFF" stroke-opacity=".025"/>
+    <rect x="0" y="14" width="3" height="98" fill="#FF3B2F"/>
+  </g>
+  <rect x=".5" y=".5" width="899" height="125" rx="9" fill="none" stroke="#242B34"/>
+
+  <text x="28" y="25" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="10" font-weight="700" letter-spacing="1.7" fill="#FF3B2F">03 <tspan fill="#5F6A76">//</tspan> SUPABASE WEB APP</text>
+  <text x="872" y="25" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="9.5" letter-spacing="1.4" fill="#5F6A76">LIVE ON GITHUB PAGES</text>
+  <text x="28" y="50" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="21" font-weight="700" letter-spacing=".2" fill="#F2F5F7">assignment-hub</text>
+  <text x="28" y="73" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#9AA5B1">Student assignment portal: students upload by roll number; teachers review, download by</text>
+<text x="28" y="89" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#9AA5B1">name/roll and message students. Static front end on GitHub Pages + Supabase auth, DB &amp; storage.</text>
+  <rect x="28" y="95" width="88" height="19" rx="4" fill="#141920" stroke="#2A333E" stroke-width="1"/><circle cx="37" cy="104.5" r="1.6" fill="#FF3B2F"/><text x="44" y="108.5" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing=".3" fill="#B8C2CC">JavaScript</text><rect x="123" y="95" width="50" height="19" rx="4" fill="#141920" stroke="#2A333E" stroke-width="1"/><circle cx="132" cy="104.5" r="1.6" fill="#FF3B2F"/><text x="139" y="108.5" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing=".3" fill="#B8C2CC">HTML</text><rect x="180" y="95" width="44" height="19" rx="4" fill="#141920" stroke="#2A333E" stroke-width="1"/><circle cx="189" cy="104.5" r="1.6" fill="#FF3B2F"/><text x="196" y="108.5" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing=".3" fill="#B8C2CC">CSS</text><rect x="231" y="95" width="75" height="19" rx="4" fill="#141920" stroke="#2A333E" stroke-width="1"/><circle cx="240" cy="104.5" r="1.6" fill="#FF3B2F"/><text x="247" y="108.5" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing=".3" fill="#B8C2CC">Supabase</text><rect x="313" y="95" width="88" height="19" rx="4" fill="#141920" stroke="#2A333E" stroke-width="1"/><circle cx="322" cy="104.5" r="1.6" fill="#FF3B2F"/><text x="329" y="108.5" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing=".3" fill="#B8C2CC">PostgreSQL</text>
+  <text x="872" y="108.5" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing=".2" fill="#F2F5F7"><tspan fill="#FF3B2F">→</tspan> github.com/0xgf-18/assignment-hub</text>
+</svg>
